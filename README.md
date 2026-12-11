@@ -3,6 +3,15 @@ Trabajo en grupo sobre una gestión inteligente del agua en el campus UAB.
 
 Hecho por: Shengxuan Ling, Miquel Pau Yon, Albert Navarro, Arnau París.
 
+## Entrega final
+
+- [Memoria del proyecto](docs/Memoria.docx) · [versión Markdown](docs/Memoria.md)
+- [Presentación para la defensa](docs/Presentacion.pptx) · [guion](docs/Presentacion.md)
+- [Demostrador Smart Water UAB](prototipo/index.html) · descarga el repositorio y abre el archivo en un navegador. Cambia de **Normal** a **Posible fuga** para revisar la alerta de las 03:00.
+- [Registro de uso de IA y revisión crítica](docs/Registro_IA.md)
+
+El demostrador utiliza lecturas simuladas. La memoria documenta las comprobaciones necesarias para iniciar un piloto físico en la UAB.
+
 i) elegir el enfoque (UAB/BARCELONA) y el tema sobre el que desea trabajar (agua, residuos, energía, ....)
 ii)  Crear una repository en github
 iii) Explicar en el file readme brevemente cuáles son los objetivos y finalidades del proyecto, los criterios mínimo de éxito (e.g. página web y prototipo, y gestionar los roles).

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Water UAB · Demostrador</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Campus de Bellaterra · Punto piloto simulado</p>
+      <h1>Smart Water UAB</h1>
+      <p>Consumo de agua y detección de caudal anómalo fuera de horario.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="control">
+      <h2 id="control">Comparar escenarios</h2>
+      <label for="scenario">Escenario de 24 horas</label>
+      <select id="scenario">
+        <option value="normal">Normal</option>
+        <option value="leak">Posible fuga</option>
+      </select>
+      <p class="muted">Lecturas sintéticas. La regla de ejemplo busca más de 20 L/h en tres intervalos nocturnos seguidos, de 00:00 a 05:00.</p>
+      <dl class="metrics">
+        <div><dt>Volumen diario</dt><dd id="total"></dd></div>
+        <div><dt>Caudal máximo</dt><dd id="peak"></dd></div>
+        <div><dt>Alertas</dt><dd id="alerts"></dd></div>
+      </dl>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="profile">
+      <h2 id="profile">Caudal medio por hora</h2>
+      <p class="muted">Escala fija de 0 a 100 L/h. En ámbar, intervalos que activan la alerta.</p>
+      <div id="chart" class="chart" aria-hidden="true"></div>
+      <div class="chart-labels" aria-hidden="true"><span>00 h</span><span>06 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+      <details>
+        <summary>Consultar las 24 lecturas</summary>
+        <table>
+          <caption>Caudal medio por intervalo de una hora</caption>
+          <thead><tr><th scope="col">Inicio</th><th scope="col">Caudal (L/h)</th></tr></thead>
+          <tbody id="readings"></tbody>
+        </table>
+      </details>
+    </section>
+
+    <footer>
+      <p>Antes de intervenir, mantenimiento debe contrastar el aviso con los horarios y comprobar el punto. El umbral debe calibrarse con datos del piloto.</p>
+      <p>Contexto del campus: <a href="https://www.uab.cat/web/aigua/consums-1345825587601.html">consumo agregado publicado por la UAB</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
