@@ -1,0 +1,36 @@
+name: Publish dashboard to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - prototipo/**
+      - .github/workflows/deploy-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the project
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Package the dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: prototipo
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4

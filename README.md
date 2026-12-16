@@ -7,7 +7,7 @@ Hecho por: Shengxuan Ling, Miquel Pau Yon, Albert Navarro, Arnau París.
 
 - [Memoria del proyecto](docs/Memoria.docx) · [versión Markdown](docs/Memoria.md)
 - [Presentación para la defensa](docs/Presentacion.pptx) · [guion](docs/Presentacion.md)
-- [Demostrador Smart Water UAB](prototipo/index.html) · descarga el repositorio y abre el archivo en un navegador. Cambia de **Normal** a **Posible fuga** para revisar la alerta de las 03:00.
+- [Dashboard online para la demostraci?n en directo](https://shengxuanling.github.io/Gestio-de-projectes/#demostracion) ? lecturas simuladas; prueba **Normal** y **Posible fuga** para revisar la alerta de las 03:00.
 - [Registro de uso de IA y revisión crítica](docs/Registro_IA.md)
 
 El demostrador utiliza lecturas simuladas. La memoria documenta las comprobaciones necesarias para iniciar un piloto físico en la UAB.

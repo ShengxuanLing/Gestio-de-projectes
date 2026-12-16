@@ -21,7 +21,7 @@ Fuente: [UAB · Consums d’aigua](https://www.uab.cat/web/aigua/consums-1345825
 
 # Demostración
 
-- Abrir `prototipo/index.html`. En **Normal**, comprobar que hay cero avisos.
+- Abrir el [dashboard online](https://shengxuanling.github.io/Gestio-de-projectes/#demostracion). En **Normal**, comprobar que hay cero avisos.
 - Seleccionar **Posible fuga**. La tercera lectura consecutiva por encima del umbral corresponde al intervalo de las **03:00**.
 - Revisar serie, tabla y volumen diario. Los datos son sintéticos y el umbral requiere calibración.
 

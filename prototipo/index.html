@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Smart Water UAB · Demostrador</title>
+  <title>Smart Water UAB · Proyecto y demostrador</title>
+  <meta name="description" content="Propuesta de gestión del agua en la UAB y demostrador con datos simulados para revisar posibles fugas.">
   <link rel="stylesheet" href="panel.css">
   <script src="panel.js" defer></script>
 </head>
@@ -13,10 +14,36 @@
       <p class="eyebrow">Campus de Bellaterra · Punto piloto simulado</p>
       <h1>Smart Water UAB</h1>
       <p>Consumo de agua y detección de caudal anómalo fuera de horario.</p>
+      <nav aria-label="Secciones del proyecto">
+        <a href="#problema">El problema</a>
+        <a href="#solucion">La propuesta</a>
+        <a href="#demostracion">Demostración</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
     </header>
 
-    <section class="panel" aria-labelledby="control">
+    <section id="problema" class="panel" aria-labelledby="problema-title">
+      <h2 id="problema-title">¿Qué problema queremos resolver?</h2>
+      <p>La UAB publicó un consumo total de <strong>130.700 m³ de agua en 2025</strong>. Ese dato permite conocer la escala del consumo, pero no localizar una fuga ni saber qué punto necesita una revisión. Para ello hacen falta lecturas por punto y franja horaria.</p>
+      <p>Queremos ayudar a mantenimiento a revisar consumos persistentes fuera del horario previsto y explicar a la comunidad cómo se utiliza el agua. El dato anual procede de la <a href="https://www.uab.cat/web/aigua/consums-1345825587601.html">UAB</a>; las lecturas del panel de esta página son simuladas.</p>
+    </section>
+
+    <section id="solucion" class="panel" aria-labelledby="solucion-title">
+      <h2 id="solucion-title">Una propuesta para un punto del campus</h2>
+      <p>Proponemos un piloto en un punto de consumo de un edificio de Bellaterra. Su ubicación y sus horarios deberán acordarse con los responsables del edificio y mantenimiento.</p>
+      <ol>
+        <li><strong>Medir:</strong> un caudalímetro registraría el flujo de agua. En esta demostración lo sustituimos por 24 lecturas horarias sintéticas.</li>
+        <li><strong>Detectar y mostrar:</strong> el panel calcula el volumen del día y señala una secuencia de caudal nocturno por encima de un umbral de ejemplo.</li>
+        <li><strong>Revisar:</strong> mantenimiento contrastaría el aviso con horarios, limpieza y riego antes de confirmar una incidencia y actuar.</li>
+      </ol>
+      <p>La demostración no recibe mediciones en directo ni cierra válvulas. Un piloto físico necesita autorización, calibración y un responsable de los avisos.</p>
+    </section>
+
+    <section id="demostracion" class="panel" aria-labelledby="control">
       <h2 id="control">Comparar escenarios</h2>
+      <p>Prueba primero <strong>Normal</strong> y después <strong>Posible fuga</strong>. Compara los litros del día, el aviso y las 24 lecturas. El caudal indica cuánta agua pasa en una hora; al sumar los 24 intervalos obtenemos el volumen diario.</p>
       <label for="scenario">Escenario de 24 horas</label>
       <select id="scenario">
         <option value="normal">Normal</option>
@@ -29,6 +56,7 @@
         <div><dt>Alertas</dt><dd id="alerts"></dd></div>
       </dl>
       <p id="status" role="status"></p>
+      <noscript><p>Activa JavaScript para cambiar de escenario y consultar las lecturas del demostrador.</p></noscript>
     </section>
 
     <section class="panel" aria-labelledby="profile">
@@ -44,6 +72,42 @@
           <tbody id="readings"></tbody>
         </table>
       </details>
+    </section>
+
+    <section id="resultados" class="panel" aria-labelledby="resultados-title">
+      <h2 id="resultados-title">Qué demuestra esta prueba</h2>
+      <ul>
+        <li><strong>Normal:</strong> 870 L en 24 horas y ningún aviso.</li>
+        <li><strong>Posible fuga:</strong> 995 L en 24 horas y un aviso a las 03:00, al completar tres intervalos nocturnos seguidos por encima de 20 L/h.</li>
+        <li><strong>Diferencia entre escenarios:</strong> 125 L. Es una diferencia simulada, no un ahorro medido en el campus.</li>
+      </ul>
+      <p>La prueba muestra cómo visualizar lecturas y aplicar una regla de aviso. No valida el umbral ni demuestra que se haya detectado una fuga real. Para evaluar el piloto habrá que obtener datos del punto, ajustar la regla y registrar la revisión de los avisos.</p>
+      <h3>Cómo puede participar la comunidad</h3>
+      <p>Cerrar bien los grifos y comunicar goteos o pérdidas visibles al personal responsable del edificio ayuda a evitar consumos innecesarios. Este panel es una demostración y no envía incidencias a mantenimiento.</p>
+    </section>
+
+    <section id="equipo" class="panel" aria-labelledby="equipo-title">
+      <h2 id="equipo-title">El equipo</h2>
+      <p>Gestión de Proyectos · UAB · Curso 2026–2027.</p>
+      <p><strong>Reparto propuesto, pendiente de confirmación por el equipo:</strong></p>
+      <ul>
+        <li><strong>Shengxuan Ling:</strong> coordinación e integración.</li>
+        <li><strong>Miquel Pau Yon:</strong> análisis de datos y documentación.</li>
+        <li><strong>Albert Navarro:</strong> sensores y prototipo.</li>
+        <li><strong>Arnau París:</strong> desarrollo web y visualización.</li>
+      </ul>
+      <p>El reparto de roles es una propuesta pendiente de confirmación, como se explica en la <a href="https://github.com/ShengxuanLing/Gestio-de-projectes/blob/main/docs/Memoria.md">memoria del proyecto</a>.</p>
+    </section>
+
+    <section id="fuentes" class="panel" aria-labelledby="fuentes-title">
+      <h2 id="fuentes-title">Fuentes y documentación</h2>
+      <ul>
+        <li><a href="https://www.uab.cat/web/aigua/consums-1345825587601.html">UAB · Consums d’aigua</a>: consumo agregado de 2025, utilizado como contexto.</li>
+        <li><a href="https://www.uab.cat/web/agua/actuaciones-1345849197191.html">UAB · Actuaciones en materia de agua</a>: contexto institucional.</li>
+        <li><a href="https://github.com/ShengxuanLing/Gestio-de-projectes/blob/main/docs/Memoria.docx">Memoria del proyecto (Word)</a> y <a href="https://github.com/ShengxuanLing/Gestio-de-projectes/blob/main/docs/Memoria.md">versión de lectura (Markdown)</a>: alcance, plan, costes, riesgos e indicadores.</li>
+        <li><a href="https://github.com/ShengxuanLing/Gestio-de-projectes/blob/main/docs/Presentacion.pptx">Presentación para la defensa (PowerPoint)</a>.</li>
+      </ul>
+      <p>Las 24 lecturas de cada escenario se han creado para esta demostración: no proceden de sensores ni de una serie real de la UAB.</p>
     </section>
 
     <footer>
